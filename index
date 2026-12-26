@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="w- FPT: Linh.
+- CCCD: 969966666666.
+- ĐĂNG KÝ MỞ TRỤC LÚC: 19:30.
+- ĐỊA CHỈ THI CÔNG: Lô SAV1, T.01, P.08, BCC The Sun Avenue, Mai Chí Thọ, Phường Bình Trưng, Hồ Chí Minh.idth=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1d6ce0" />
+  <title>Đăng Ký Thi Công</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#1d6ce0',
+              dark: '#1557b8',
+              light: '#e8f1fd',
+            },
+            surface: '#f1f5f9',
+          },
+          boxShadow: {
+            card: '0 2px 10px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04)',
+            btn: '0 4px 12px rgba(29, 108, 224, 0.25)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 16px 16px;
+      padding-right: 36px !important;
+    }
+    .toast-anim {
+      animation: toastUp 0.22s ease-out forwards;
+    }
+    @keyframes toastUp {
+      from { opacity: 0; transform: translate(-50%, 14px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-surface pb-10">
+  <div class="w-full max-w-md mx-auto px-3 pt-3 sm:pt-5 space-y-3">
+
+    <!-- Header -->
+    <header class="bg-white rounded-2xl shadow-card p-3.5 flex items-center justify-between border border-slate-100">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-xl bg-brand flex items-center justify-center shrink-0 text-white font-extrabold text-sm shadow-sm">
+          FPT
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base font-extrabold text-slate-900 truncate">Đăng Ký Thi Công</h1>
+          <p class="text-[11px] text-slate-500 font-medium truncate">Mẫu báo cáo thi công nhanh</p>
+        </div>
+      </div>
+
+      <button
+        id="btnReset"
+        type="button"
+        class="px-3 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 transition text-xs font-bold text-slate-700 shrink-0"
+      >
+        Làm mới
+      </button>
+    </header>
+
+    <!-- Form Card -->
+    <main class="bg-white rounded-2xl shadow-card p-4 border border-slate-100 space-y-3.5">
+
+      <!-- FPT -->
+      <div>
+        <div class="flex items-center justify-between mb-1">
+          <label for="fptName" class="text-[11px] font-bold uppercase tracking-wide text-brand">FPT (Họ tên KTV)</label>
+          <button type="button" data-copy-field="fpt" class="text-[11px] font-semibold text-slate-500 hover:text-brand">Copy</button>
+        </div>
+        <input
+          id="fptName"
+          type="text"
+          placeholder="Nhập họ tên KTV..."
+          class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-slate-50/60 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand/25 focus:border-brand focus:bg-white"
+        />
+        <p id="fptError" class="hidden mt-1 text-[11px] font-semibold text-rose-600"></p>
+      </div>
+
+      <!-- CCCD -->
+      <div>
+        <div class="flex items-center justify-between mb-1">
+          <label for="cccdInput" class="text-[11px] font-bold uppercase tracking-wide text-brand">CCCD</label>
+          <button type="button" data-copy-field="cccd" class="text-[11px] font-semibold text-slate-500 hover:text-brand">Copy</button>
+        </div>
+        <input
+          id="cccdInput"
+          type="text"
+          inputmode="numeric"
+          maxlength="12"
+          placeholder="Nhập 12 số CCCD..."
+          class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-slate-50/60 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand/25 focus:border-brand focus:bg-white"
+        />
+        <p id="cccdError" class="hidden mt-1 text-[11px] font-semibold text-rose-600"></p>
+      </div>
+
+      <!-- Mã căn hộ: 3 trường bắt buộc -->
+      <div class="bg-slate-50/90 rounded-xl p-3 border border-slate-200/80 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wide text-brand">Mã căn hộ (Bắt buộc)</span>
+          <span class="text-[11px] text-slate-500 font-medium">Tháp • Tầng • Số căn</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label for="towerCode" class="block text-[11px] font-semibold text-slate-600 mb-1">Tháp *</label>
+            <select
+              id="towerCode"
+              class="w-full h-11 px-2.5 rounded-xl border border-slate-200 bg-white text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand/25 focus:border-brand"
+            >
+              <option value="">Chọn</option>
+              <option value="SAV1">SAV1</option>
+              <option value="SAV2">SAV2</option>
+              <option value="SAV3">SAV3</option>
+              <option value="SAV4">SAV4</option>
+              <option value="SAV5">SAV5</option>
+              <option value="SAV6">SAV6</option>
+              <option value="SAV7">SAV7</option>
+              <option value="SAV8">SAV8</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="floorNum" class="block text-[11px] font-semibold text-slate-600 mb-1">Tầng *</label>
+            <input
+              id="floorNum"
+              type="text"
+              inputmode="numeric"
+              maxlength="2"
+              placeholder="VD: 14"
+              class="w-full h-11 px-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand/25 focus:border-brand"
+            />
+            <p id="floorError" class="hidden mt-1 text-[10px] font-semibold text-rose-600"></p>
+          </div>
+
+          <div>
+            <label for="unitNum" class="block text-[11px] font-semibold text-slate-600 mb-1">Số căn *</label>
+            <input
+              id="unitNum"
+              type="text"
+              inputmode="numeric"
+              maxlength="2"
+              placeholder="VD: 06"
+              class="w-full h-11 px-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand/25 focus:border-brand"
+            />
+            <p id="unitError" class="hidden mt-1 text-[10px] font-semibold text-rose-600"></p>
+          </div>
+        </div>
+
+        <!-- Chọn dự án / khu vực -->
+        <div>
+          <label for="projectSelect" class="block text-[11px] font-semibold text-slate-600 mb-1">Dự án / Khu vực</label>
+          <select
+            id="projectSelect"
+            class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand/25 focus:border-brand"
+          >
+            <option value="">-- Chọn dự án --</option>
+            <option value="BCC The Sun Avenue, Mai Chí Thọ, Phường Bình Trưng, Hồ Chí Minh">The Sun Avenue (Bình Trưng)</option>
+            <option value="Vinhomes Grand Park, Nguyễn Xiển, Phường Long Bình, Hồ Chí Minh">Vinhomes Grand Park</option>
+            <option value="Masteri Centre Point, Phường Long Bình, Hồ Chí Minh">Masteri Centre Point</option>
+            <option value="Estella Heights, Song Hành, Phường An Khánh, Hồ Chí Minh">Estella Heights</option>
+            <option value="__CUSTOM__">Khác (tự nhập)...</option>
+          </select>
+        </div>
+
+        <div id="customProjectWrap" class="hidden">
+          <label for="customProjectInput" class="block text-[11px] font-semibold text-slate-600 mb-1">Nhập dự án / địa chỉ khu vực</label>
+          <input
+            id="customProjectInput"
+            type="text"
+            placeholder="Ví dụ: Chung cư ABC, Quận 2, TP.HCM"
+            class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand/25 focus:border-brand"
+          />
+        </div>
+      </div>
+
+      <!-- Thông báo lỗi -->
+      <div id="errorBox" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-xs font-semibold text-rose-700"></div>
+
+      <!-- Nút hành động -->
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button
+          id="btnGenerateCopy"
+          type="button"
+          class="col-span-2 h-12 rounded-xl bg-brand hover:bg-brand-dark active:scale-[0.98] transition text-white font-bold text-sm shadow-btn flex items-center justify-center gap-2"
+        >
+          Tạo &amp; Copy Toàn Bộ Phiếu
+        </button>
+
+        <button
+          id="btnSaveRecord"
+          type="button"
+          class="h-10 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] transition text-white font-bold text-xs"
+        >
+          Lưu Phiếu
+        </button>
+
+        <button
+          id="btnShare"
+          type="button"
+          class="h-10 rounded-xl bg-brand-light hover:bg-blue-100 active:scale-[0.98] transition text-brand font-bold text-xs"
+        >
+          Chia Sẻ
+        </button>
+      </div>
+
+      <!-- Xem trước -->
+      <div class="pt-1">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Xem trước (4 dòng chuẩn)</span>
+          <button type="button" data-copy-field="address" class="text-[11px] font-semibold text-brand hover:underline">Copy địa chỉ</button>
+        </div>
+        <pre
+          id="previewBox"
+          class="w-full p-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-xs leading-relaxed whitespace-pre-wrap font-mono"
+        ></pre>
+      </div>
+    </main>
+
+    <!-- Danh sách phiếu đã lưu -->
+    <section class="bg-white rounded-2xl shadow-card p-4 border border-slate-100 space-y-2.5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xs font-extrabold uppercase tracking-wide text-slate-700">Phiếu đã lưu</h2>
+        <button id="btnClearRecords" type="button" class="text-[11px] font-semibold text-rose-600 hover:underline">Xóa tất cả</button>
+      </div>
+      <div id="savedList" class="space-y-2 text-xs text-slate-500">
+        Chưa có phiếu nào được lưu.
+      </div>
+    </section>
+  </div>
+
+  <!-- Toast -->
+  <div
+    id="toast"
+    class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-full shadow-xl text-xs font-semibold whitespace-nowrap"
+  ></div>
+
+  <script>
+    (function () {
+      const DRAFT_KEY = 'fpt_mo_truc_draft_v6';
+      const RECORDS_KEY = 'fpt_mo_truc_records_v1';
+
+      const els = {
+        fpt: document.getElementById('fptName'),
+        fptError: document.getElementById('fptError'),
+        cccd: document.getElementById('cccdInput'),
+        cccdError: document.getElementById('cccdError'),
+        towerCode: document.getElementById('towerCode'),
+        floorNum: document.getElementById('floorNum'),
+        floorError: document.getElementById('floorError'),
+        unitNum: document.getElementById('unitNum'),
+        unitError: document.getElementById('unitError'),
+        projectSelect: document.getElementById('projectSelect'),
+        customProjectWrap: document.getElementById('customProjectWrap'),
+        customProjectInput: document.getElementById('customProjectInput'),
+        errorBox: document.getElementById('errorBox'),
+        preview: document.getElementById('previewBox'),
+        savedList: document.getElementById('savedList'),
+        toast: document.getElementById('toast'),
+      };
+
+      let toastTimer = null;
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.remove('hidden', 'toast-anim');
+        void els.toast.offsetWidth;
+        els.toast.classList.add('toast-anim');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => els.toast.classList.add('hidden'), 2200);
+      }
+
+      function showError(msg) {
+        if (!msg) {
+          els.errorBox.textContent = '';
+          els.errorBox.classList.add('hidden');
+          return;
+        }
+        els.errorBox.textContent = msg;
+        els.errorBox.classList.remove('hidden');
+      }
+
+      function getCurrentTimeHHMM() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        return `${hh}:${mm}`;
+      }
+
+      function copyText(text, successMsg) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(successMsg || 'Đã sao chép!');
+        } catch (e) {
+          showToast('Không thể copy tự động');
+        }
+      }
+
+      function getProjectText() {
+        const sel = els.projectSelect.value;
+        if (sel === '__CUSTOM__') {
+          return els.customProjectInput.value.trim();
+        }
+        return sel.trim();
+      }
+
+      function buildAddressFromParts() {
+        const tower = els.towerCode.value.trim();
+        const floor = els.floorNum.value.replace(/\D/g, '').trim();
+        const unit = els.unitNum.value.replace(/\D/g, '').trim();
+        const project = getProjectText();
+
+        const parts = [];
+        if (tower) parts.push(`Lô ${tower}`);
+        if (floor) parts.push(`T.${floor}`);
+        if (unit) parts.push(`P.${unit}`);
+
+        const codePart = parts.join(', ');
+        if (codePart && project) return `${codePart}, ${project}`;
+        return codePart || project;
+      }
+
+      function validateForm() {
+        const fpt = els.fpt.value.trim();
+        const cccd = els.cccd.value.replace(/\D/g, '').trim();
+        const tower = els.towerCode.value.trim();
+        const floor = els.floorNum.value.replace(/\D/g, '').trim();
+        const unit = els.unitNum.value.replace(/\D/g, '').trim();
+
+        if (!fpt) return 'Vui lòng nhập đầy đủ Họ tên KTV (FPT).';
+        if (cccd.length !== 12) return 'CCCD phải đủ 12 chữ số.';
+        if (!tower) return 'Vui lòng chọn Tháp (SAV1 - SAV8).';
+        if (floor.length !== 2) return 'Tầng bắt buộc đủ 2 chữ số.';
+        if (unit.length !== 2) return 'Số căn bắt buộc đủ 2 chữ số.';
+        return '';
+      }
+
+      function setFieldError(inputEl, errorEl, message) {
+        if (!message) {
+          errorEl.textContent = '';
+          errorEl.classList.add('hidden');
+          inputEl.classList.remove('border-rose-500', 'bg-rose-50/50');
+          inputEl.classList.add('border-slate-200');
+          return;
+        }
+        errorEl.textContent = message;
+        errorEl.classList.remove('hidden');
+        inputEl.classList.remove('border-slate-200');
+        inputEl.classList.add('border-rose-500', 'bg-rose-50/50');
+      }
+
+      function validateRealtimeFields(showEmptyErrors) {
+        const fpt = els.fpt.value.trim();
+        const cccd = els.cccd.value.replace(/\D/g, '');
+        const floor = els.floorNum.value.replace(/\D/g, '');
+        const unit = els.unitNum.value.replace(/\D/g, '');
+
+        let fptMsg = '';
+        if (!fpt && showEmptyErrors) {
+          fptMsg = 'Bắt buộc nhập đầy đủ họ tên KTV.';
+        }
+
+        let cccdMsg = '';
+        if (cccd.length > 0 && cccd.length < 12) {
+          cccdMsg = `CCCD chưa đủ 12 số (hiện có ${cccd.length}/12).`;
+        } else if (cccd.length === 0 && showEmptyErrors) {
+          cccdMsg = 'Bắt buộc nhập CCCD đủ 12 số.';
+        }
+
+        let floorMsg = '';
+        if (floor.length > 0 && floor.length < 2) {
+          floorMsg = 'Cần 2 số.';
+        } else if (floor.length === 0 && showEmptyErrors) {
+          floorMsg = 'Bắt buộc 2 số.';
+        }
+
+        let unitMsg = '';
+        if (unit.length > 0 && unit.length < 2) {
+          unitMsg = 'Cần 2 số.';
+        } else if (unit.length === 0 && showEmptyErrors) {
+          unitMsg = 'Bắt buộc 2 số.';
+        }
+
+        setFieldError(els.fpt, els.fptError, fptMsg);
+        setFieldError(els.cccd, els.cccdError, cccdMsg);
+        setFieldError(els.floorNum, els.floorError, floorMsg);
+        setFieldError(els.unitNum, els.unitError, unitMsg);
+      }
+
+      function buildReportText(timeOverride) {
+        const fpt = els.fpt.value.trim();
+        const cccd = els.cccd.value.trim();
+        const time = (timeOverride || '').trim();
+        const address = buildAddressFromParts();
+
+        return [
+          `- FPT: ${fpt}.`,
+          `- CCCD: ${cccd}.`,
+          `- ĐĂNG KÝ MỞ TRỤC LÚC: ${time}.`,
+          `- ĐỊA CHỈ THI CÔNG: ${address}.`,
+        ].join('\n');
+      }
+
+      function toggleCustomProject() {
+        if (els.projectSelect.value === '__CUSTOM__') {
+          els.customProjectWrap.classList.remove('hidden');
+        } else {
+          els.customProjectWrap.classList.add('hidden');
+        }
+      }
+
+      function updatePreview() {
+        els.preview.textContent = buildReportText();
+      }
+
+      function saveDraft() {
+        const data = {
+          fpt: els.fpt.value,
+          cccd: els.cccd.value,
+          towerCode: els.towerCode.value,
+          floorNum: els.floorNum.value,
+          unitNum: els.unitNum.value,
+          projectSelect: els.projectSelect.value,
+          customProjectInput: els.customProjectInput.value,
+        };
+        try {
+          localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+        } catch (e) {}
+      }
+
+      function loadDraft() {
+        try {
+          const raw = localStorage.getItem(DRAFT_KEY);
+          if (!raw) return;
+          const d = JSON.parse(raw);
+          els.fpt.value = d.fpt || '';
+          els.cccd.value = d.cccd || '';
+          els.towerCode.value = d.towerCode || '';
+          els.floorNum.value = d.floorNum || '';
+          els.unitNum.value = d.unitNum || '';
+          els.projectSelect.value = d.projectSelect || '';
+          els.customProjectInput.value = d.customProjectInput || '';
+          toggleCustomProject();
+        } catch (e) {}
+      }
+
+      function getRecords() {
+        try {
+          const raw = localStorage.getItem(RECORDS_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveRecords(list) {
+        try {
+          localStorage.setItem(RECORDS_KEY, JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      function renderRecords() {
+        const list = getRecords();
+        if (!list.length) {
+          els.savedList.innerHTML = '<p class="text-xs text-slate-400">Chưa có phiếu nào được lưu.</p>';
+          return;
+       
